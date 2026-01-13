@@ -4,6 +4,13 @@ SRC= src/main.c src/length.c
 OBJ= $(SRC:.c=.o)
 TARGET= build/app
 
+DEBUG = 1
+ifeq ($(DEBUG), 1)
+	CFLAGS += -g -DDEBUG
+else
+	CFLAGS += -O2
+endif
+
 all: $(TARGET)
 
 $(TARGET): $(OBJ)

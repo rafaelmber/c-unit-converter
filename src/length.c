@@ -6,6 +6,11 @@
 #define CONV_FACTOR_M_TO_FT 3.281
 #define CONV_FACTOR_M_TO_YD 1.094
 
+
+double meters_to_meters(double meters){
+    return meters;
+}
+
 // From Unit to SI
 // Convert centimeters to meters
 double centimeters_to_meters(double centimeters){

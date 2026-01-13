@@ -4,6 +4,9 @@
 // meters, centimeters, milimeters, kilometers
 // miles, inches, feet, yard
 
+// Meters to meters
+double meters_to_meters(double meters);
+
 // From Unit to SI
 // Convert centimeters to meters
 double centimeters_to_meters(double centimeters);
