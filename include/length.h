@@ -51,5 +51,4 @@ double meters_to_feet(double meters);
 // Convert meters to yards
 double meters_to_yards(double meters);
 
-
 #endif
