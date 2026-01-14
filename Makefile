@@ -1,6 +1,6 @@
 CC=gcc
 CFLAGS=-Wall -Wextra -Wpedantic -std=c17
-SRC= src/main.c src/length.c src/menu.c
+SRC= src/main.c src/conversion.c src/length.c  src/mass.c src/temp.c src/menu.c
 OBJ= $(SRC:.c=.o)
 TARGET= build/app
 

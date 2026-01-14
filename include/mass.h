@@ -8,19 +8,19 @@ double kilograms_to_kilograms(double kilograms);
 // Convert from unit to kilograms (SI)
 
 // Convert from grams to kilograms
-double grams_kilograms(double grams);
+double grams_to_kilograms(double grams);
 
 // Convert from miligrams to kilograms
-double miligrams_kilograms(double miligrams);
+double miligrams_to_kilograms(double miligrams);
 
 // Convert from pounds to kilograms
-double pounds_kilograms(double pounds);
+double pounds_to_kilograms(double pounds);
 
 // Convert from tons to kilograms
-double tons_kilograms(double tons);
+double tonnes_to_kilograms(double tonnes);
 
 // Convert from ounces to kilograms
-double ounces_kilograms(double ounces);
+double ounces_to_kilograms(double ounces);
 
 // Convert from kg (SI) to Unit
 // Convert from kilograms to grams
@@ -33,7 +33,7 @@ double kilograms_to_miligrams(double miligrams);
 double kilograms_to_pounds(double kilograms);
 
 // Convert from kilograms to tons
-double kilograms_to_tons(double kilograms);
+double kilograms_to_tonnes(double kilograms);
 
 // Convert from kilograms to ounces
 double kilograms_to_ounces(double kilograms);

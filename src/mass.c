@@ -16,27 +16,27 @@ double kilograms_to_kilograms(double kilograms){
 // Convert from unit to kilograms (SI)
 
 // Convert from grams to kilograms
-double grams_kilograms(double grams){
+double grams_to_kilograms(double grams){
     return grams / CONV_FACTOR_KG_TO_G;
 }
 
 // Convert from miligrams to kilograms
-double miligrams_kilograms(double miligrams){
+double miligrams_to_kilograms(double miligrams){
     return miligrams / CONV_FACTOR_KG_TO_MG;
 }
 
 // Convert from pounds to kilograms
-double pounds_kilograms(double pounds){
+double pounds_to_kilograms(double pounds){
     return pounds / CONV_FACTOR_KG_TO_LB;
 }
 
 // Convert from tons to kilograms
-double tonnes_kilograms(double tonnes){
+double tonnes_to_kilograms(double tonnes){
     return tonnes * CONV_FACTOR_TON_TO_KG;
 }
 
 // Convert from ounces to kilograms
-double ounces_kilograms(double ounces){
+double ounces_to_kilograms(double ounces){
     return ounces / CONV_FACTOR_KG_TO_OZ;
 }
 
@@ -57,7 +57,7 @@ double kilograms_to_pounds(double kilograms){
 }
 
 // Convert from kilograms to tons
-double kilograms_to_tons(double kilograms){
+double kilograms_to_tonnes(double kilograms){
     return kilograms / CONV_FACTOR_TON_TO_KG;
 }
 
