@@ -1,0 +1,22 @@
+#ifndef UI_H
+#define UI_H
+
+typedef enum {
+    INPUT_OK = 0,
+    INPUT_END_OF_FILE = -1,
+    INPUT_READING_ERROR = -2,
+    INPUT_TOO_LONG = -3,
+    INPUT_NO_INPUT = -4
+
+} InputError;
+
+// Print message
+void show_message(char *message);
+
+// Print error message
+void show_error(char *error_message);
+
+// Read user input
+int read_user_input(char *buffer, const int buffer_size);
+
+#endif
