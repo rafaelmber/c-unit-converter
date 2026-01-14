@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <errno.h>
 
+#include "menu.h"
+
 void show_welcome_message(void){
     printf("Welcome to Unit converter\n");
 }
@@ -18,29 +20,38 @@ void show_menu(const char *title, const char *options[], const int count){
     }
 }
 
-int select_option(int min, int max, int *selected_option){
-    int error = 0;
-    char *end = NULL;
+InputStatus select_option(int min, int max, int *selected_option){
     char buffer[30];
-
+    char *end = NULL;
+    long val;
+    
     printf("Select an option: ");
-    fgets(buffer, sizeof(buffer), stdin);
+    
+    if(!fgets(buffer, sizeof(buffer), stdin)){
+        return INPUT_ERROR;
+    }
+    
+    errno = 0;
+    val = strtol(buffer, &end, 10);
 
-    int val = strtol(buffer, &end, 10);
+    // No number read or extra characters
     if(end == buffer || (*end != '\n' && *end != '\0')){
         printf("No valid input\n");
-        return -2;
+        return INPUT_INVALID_INPUT;
     }
-    if(error == ERANGE){
+
+    // Out of range for long
+    if(errno == ERANGE){
         printf("Out of range number\n");
-        error = 0;
-        return -1;
+        return INPUT_ERROR;
     }
+
+    // Out of allowed option range
     if(val < min || val > max){
         printf("Wrong option\n");
-        return -3;
+        return INPUT_INVALID_OPTION;
     }
-    *selected_option = val;
-    return 0;
+    *selected_option = (int)val;
+    return INPUT_OK;
 }
 
