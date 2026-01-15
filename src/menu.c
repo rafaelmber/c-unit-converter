@@ -1,57 +1,55 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <errno.h>
 
 #include "menu.h"
 
-void show_welcome_message(void){
-    printf("Welcome to Unit converter\n");
-}
+#define OPTIONS_COUNT 10
 
-void show_goodbye_message(void){
-    printf("Thanks for using Unit Converter\n");
-}
+struct Option {
+    char id[10];
+    char name[50];
+};
 
-// Show options menu
-void show_menu(const char *title, const char *options[], const int count){
-    printf("%s\n", title);
-    for(int i = 0; i < count ; i++){
-        printf("%d. %s\n",i+1,options[i]);
+struct Menu {
+    struct Option options[OPTIONS_COUNT];
+    int count;
+};
+
+// Create a new menu
+Menu *create_menu(void){
+    Menu *menu = (Menu *)calloc(1,sizeof(Menu));
+    if(menu == NULL){
+        return NULL;
+    } else{
+        return menu;
     }
 }
 
-InputStatus select_option(int min, int max, int *selected_option){
-    char buffer[30];
-    char *end = NULL;
-    long val;
-    
-    printf("Select an option: ");
-    
-    if(!fgets(buffer, sizeof(buffer), stdin)){
-        return INPUT_ERROR;
+// Destroy an existing menu
+void destroy_menu(Menu *m){
+    if(m == NULL){
+        printf("No valid Menu\n");
+    } else{
+        free(m);
     }
-    
-    errno = 0;
-    val = strtol(buffer, &end, 10);
-
-    // No number read or extra characters
-    if(end == buffer || (*end != '\n' && *end != '\0')){
-        printf("No valid input\n");
-        return INPUT_INVALID_INPUT;
-    }
-
-    // Out of range for long
-    if(errno == ERANGE){
-        printf("Out of range number\n");
-        return INPUT_ERROR;
-    }
-
-    // Out of allowed option range
-    if(val < min || val > max){
-        printf("Wrong option\n");
-        return INPUT_INVALID_OPTION;
-    }
-    *selected_option = (int)val;
-    return INPUT_OK;
 }
 
+void add_option(Menu *m,const char *id, const char *name){
+    if(m->count < OPTIONS_COUNT){
+        strcpy(m->options[m->count].name,name);
+        strcpy(m->options[m->count].id,id);
+        m->count++;
+    }
+}
+
+void show_menu(Menu *m){
+    for(int i = 0; i < m->count; i++){
+        if(strlen(m->options[i].name) > 0){
+            printf("%s (%s).\n", m->options[i].name, m->options[i].id);
+        } else{
+            printf("%s\n", m->options[i].id);
+        }
+    }
+}

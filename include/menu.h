@@ -1,24 +1,21 @@
 #ifndef MENU_H
 #define MENU_H
 
-typedef enum {
-    INPUT_OK = 0,
-    INPUT_ERROR = -1,
-    INPUT_INVALID_INPUT = -2,
-    INPUT_INVALID_OPTION = -3
-} InputStatus;
+// A menu for CLI
+typedef struct Menu Menu;
 
-// Print Welcome Message
-void show_welcome_message(void);
 
-// Print Goodbye Message
-void show_goodbye_message(void);
+// Create a new Menu
+Menu *create_menu(void);
 
-void show_menu(const char *title ,const char *options[], const int count);
+// Destroy an existing menu
+void destroy_menu(Menu *m);
 
-// Show unit Options and get option selected
-InputStatus select_option(int min, int max,int *selected_option);
+// Add a new option to a menu
+void add_option(Menu *m,const char *id, const char *name);
 
-InputStatus get_value(int *selected_option);
+// Show menu options
+void show_menu(Menu *m);
+
 
 #endif
