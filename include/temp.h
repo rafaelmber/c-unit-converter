@@ -1,5 +1,9 @@
+#include <stdio.h>
+#include "conversion.h"
+
 #ifndef TEMP_H
 #define TEMP_H
+
 
 double kelvin_to_kelvin(double kelvin);
 
@@ -18,5 +22,7 @@ double kelvin_to_celsius(double celsius);
 
 // Convert from Kelvin to Fahrenheit
 double kelvin_to_fahrenheit(double kelvin);
+
+Unit_t *get_temp_conversions(size_t *count);
 
 #endif 
