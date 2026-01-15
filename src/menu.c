@@ -13,6 +13,7 @@ struct Option {
 };
 
 struct Menu {
+    char title[50];
     struct Option options[OPTIONS_COUNT];
     int count;
 };
@@ -36,6 +37,10 @@ void destroy_menu(Menu *m){
     }
 }
 
+void set_title(Menu *m, char *title){
+    strcpy(m->title,title);
+}
+
 void add_option(Menu *m,const char *id, const char *name){
     if(m->count < OPTIONS_COUNT){
         strcpy(m->options[m->count].name,name);
@@ -45,6 +50,7 @@ void add_option(Menu *m,const char *id, const char *name){
 }
 
 void show_menu(Menu *m){
+    printf("%s:\n", m->title);
     for(int i = 0; i < m->count; i++){
         if(strlen(m->options[i].name) > 0){
             printf("- %s (%s).\n", m->options[i].name, m->options[i].id);
@@ -52,4 +58,5 @@ void show_menu(Menu *m){
             printf("- %s\n", m->options[i].id);
         }
     }
+    printf(" -> ");
 }

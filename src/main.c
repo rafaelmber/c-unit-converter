@@ -21,7 +21,8 @@
 
 // Construct menu
 void fill_units_menu(size_t units_count, Unit_t *units, Menu *m)
-{
+{	
+	set_title(m, "Select one unit");
 	for (int i = 0; i < (int)units_count; i++)
 	{
 		add_option(m, units[i].id, units[i].name);
@@ -59,12 +60,14 @@ int main()
 	fill_units_menu(temp_units_count, temp_units, menu_temp_units);
 
 	Menu *menu_unit_type = create_menu();
+	set_title(menu_unit_type,"Select one unit type");
 	add_option(menu_unit_type, "Length", "");
 	add_option(menu_unit_type, "Mass", "");
 	add_option(menu_unit_type, "Temperature", "");
 	add_option(menu_unit_type, "Exit", "");
 
 	Menu *menu_repeat = create_menu();
+	set_title(menu_repeat, "Do you want to make another conversion ?");
 	add_option(menu_repeat, "Again","");
 	add_option(menu_repeat, "Exit","");
 
@@ -84,6 +87,7 @@ int main()
 	while(1){
 		switch (state){
 		case STATE_INITIAL:
+			clean_terminal();
 			show_message("Welcome to Unit converter");
 			state = STATE_SELECT_TYPE;
 			break;
@@ -91,7 +95,6 @@ int main()
 			idx_unit = 0;
 			selected_units[0] = NULL;
 			selected_units[1] = NULL;
-			show_message("Select one type of unit");
 			show_menu(menu_unit_type);
 			if (read_user_input(buffer, buffer_size) == INPUT_OK)
 			{
@@ -105,6 +108,7 @@ int main()
 					selected_type = length_units;
 					selected_menu = menu_length_units;
 					state = STATE_SELECT_UNITS;
+					clean_terminal();
 				}
 				else if (strcmp(buffer, "mass") == 0)
 				{	
@@ -112,6 +116,7 @@ int main()
 					selected_type = mass_units;
 					selected_menu = menu_mass_units;
 					state = STATE_SELECT_UNITS;
+					clean_terminal();
 				}
 				else if (strcmp(buffer, "temp") == 0)
 				{
@@ -119,6 +124,7 @@ int main()
 					selected_type = temp_units;
 					selected_menu = menu_temp_units;
 					state = STATE_SELECT_UNITS;
+					clean_terminal();
 				}
 				else
 				{
@@ -142,12 +148,15 @@ int main()
 						}
 					}
 				}
+				else {
+					show_message("Wrong input. Please try again");
+				}
 			} else{
 				state = STATE_INSERT_VALUE;
 			}
 			break;
 		case STATE_INSERT_VALUE:
-			show_message("Inserting value");
+			printf("Insert a value:");
 			if(read_user_input(buffer, buffer_size) == INPUT_OK){
 				input = atof(buffer);
 				printf("Selected value: %2.2f\n",input);
@@ -160,12 +169,12 @@ int main()
 			state = STATE_AGAIN;
 			break;
 		case STATE_AGAIN:
-			show_message("Try again?");
 			show_menu(menu_repeat);
 			if(read_user_input(buffer, buffer_size) == INPUT_OK){
 				if(strcmp(buffer, "exit") == 0){
 					state = STATE_FINAL;
 				} else if(strcmp(buffer, "again") == 0){
+					clean_terminal();
 					state = STATE_SELECT_TYPE;
 				}
 			}
@@ -188,7 +197,5 @@ int main()
 			break;
 	}
 	}
-
-
 	return 0;
 }

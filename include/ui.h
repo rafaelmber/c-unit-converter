@@ -10,6 +10,8 @@ typedef enum {
 
 } InputError;
 
+void clean_terminal(void);
+
 // Print message
 void show_message(char *message);
 

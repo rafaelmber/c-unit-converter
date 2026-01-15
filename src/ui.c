@@ -1,7 +1,12 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "ui.h"
+
+void clean_terminal(void){
+    system("clear");
+}
 
 void show_message(char *message){
     printf("%s\n", message);
