@@ -1,56 +1,61 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+
+#include "ui.h"
+#include "menu.h"
+
+#include "conversion.h"
 
 #include "length.h"
+#include "temp.h"
+#include "mass.h"
 
-typedef struct {
-	const char *name;
-	double (* as_input)(double);
-	double (* as_output)(double);
-} Unit_t;
-
-double conversion(double (*u_to_si)(double), double (*si_to_u)(double), double val){
-	return si_to_u(u_to_si(val));
-}
 
 int main(){
 
-	Unit_t length_units[] = {
-		{.name="mm", .as_input=milimeters_to_meters, .as_output=meters_to_milimeters},
-		{.name="cm", .as_input=centimeters_to_meters, .as_output=meters_to_centimeters},
-		{.name="m", .as_input=meters_to_meters, .as_output=meters_to_meters},
-		{.name="km", .as_input=kilometers_to_meters, .as_output=meters_to_kilometers},
-		{.name="in", .as_input=inches_to_meters, .as_output=meters_to_inches},
-		{.name="ft", .as_input=feet_to_meters, .as_output=meters_to_feet},
-		{.name="yd", .as_input=yards_to_meters, .as_output=meters_to_yards},
-		{.name="mi", .as_input=miles_to_meters, .as_output=meters_to_miles},
-	};
+	size_t length_units_count = 0;
+	Unit_t *length_units = get_length_conversions(&length_units_count);
 
-	char unit_names[][3] = {"m", "mi"};
-	
-	Unit_t selected_units[2];
+	size_t temp_units_count = 0;
+	Unit_t *temp_units = get_temp_conversions(&temp_units_count);
 
-	for(int i = 0; i < 2; i++){
-		char unit_found = 0;
-		for(int j = 0; j < 8; j++){
-			if(strcmp(unit_names[i],length_units[j].name) == 0){
-				printf("Unit %s found\n", length_units[j].name);
-				selected_units[i] = length_units[j];
-				unit_found++;
-				break;
-			}
+	size_t mass_units_count = 0;
+	Unit_t *mass_units = get_mass_units(&mass_units_count);
+
+	show_message("Welcome to Unit converter");
+
+	Menu *menu_length_units = create_menu();
+
+	for(int i = 0; i < (int)length_units_count; i++){
+		add_option(menu_length_units,length_units[i].id, length_units[i].name);
+	}
+	add_option(menu_length_units,"exit", "");
+	show_message("Select one length unit using its symbol");
+	show_menu(menu_length_units);
+
+	const int buffer_size = 30;
+	char buffer[buffer_size];
+
+	if(read_user_input(buffer, buffer_size) == INPUT_OK){
+		if(strcmp(buffer, "exit")==0){
+				printf("Unit converter finising...\n");
 		}
-		if(unit_found == 0){
-			printf("Error, Unit %s not found. \n", unit_names[i]);
-			break;
+		else{
+			Unit_t *unit = get_unit_by_id(length_units,3,buffer);
+			if(unit != NULL){
+				printf("Selected unit:%s\nConversion to m: %2.2f\n",unit->id, unit->as_input(1250));
+			} else{
+				printf("Error, unit %s not found\n",buffer);
+			}
 		}
 	}
 
-	double val_1 = 23;
-	// cm to in
-	double result = conversion(selected_units[0].as_input, selected_units[1].as_output,val_1);
+	printf("...%s...\n", buffer);
 
-	printf("Result: %2.3f\n", result);
+	destroy_menu(menu_length_units);
+	free(length_units);
 
+	show_message("Thanks for using Unit calculator\n");
 	return 0;
 }
