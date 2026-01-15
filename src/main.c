@@ -11,51 +11,184 @@
 #include "temp.h"
 #include "mass.h"
 
+#define STATE_INITIAL 0
+#define STATE_SELECT_TYPE 1
+#define STATE_SELECT_UNITS 2
+#define STATE_INSERT_VALUE 3
+#define STATE_CALCULATE_CONVERSION 4
+#define STATE_AGAIN 5
+#define STATE_FINAL 6
 
-int main(){
+// Construct menu
+void fill_units_menu(size_t units_count, Unit_t *units, Menu *m)
+{
+	for (int i = 0; i < (int)units_count; i++)
+	{
+		add_option(m, units[i].id, units[i].name);
+	}
+	add_option(m, "exit", "");
+}
 
+int main()
+{
+	char state = 0;
+	// Get Conversion units
+	// Length
 	size_t length_units_count = 0;
 	Unit_t *length_units = get_length_conversions(&length_units_count);
 
-	size_t temp_units_count = 0;
-	Unit_t *temp_units = get_temp_conversions(&temp_units_count);
-
+	// Mass
 	size_t mass_units_count = 0;
 	Unit_t *mass_units = get_mass_units(&mass_units_count);
 
-	show_message("Welcome to Unit converter");
+	// Temperature
+	size_t temp_units_count = 0;
+	Unit_t *temp_units = get_temp_conversions(&temp_units_count);
 
+	// Fill Unit menu
+	// Length menu
 	Menu *menu_length_units = create_menu();
+	fill_units_menu(length_units_count, length_units, menu_length_units);
 
-	for(int i = 0; i < (int)length_units_count; i++){
-		add_option(menu_length_units,length_units[i].id, length_units[i].name);
-	}
-	add_option(menu_length_units,"exit", "");
-	show_message("Select one length unit using its symbol");
-	show_menu(menu_length_units);
+	// Mass menu
+	Menu *menu_mass_units = create_menu();
+	fill_units_menu(mass_units_count, mass_units, menu_mass_units);
+
+	// Temperature menu
+	Menu *menu_temp_units = create_menu();
+	fill_units_menu(temp_units_count, temp_units, menu_temp_units);
+
+	Menu *menu_unit_type = create_menu();
+	add_option(menu_unit_type, "Length", "");
+	add_option(menu_unit_type, "Mass", "");
+	add_option(menu_unit_type, "Temperature", "");
+	add_option(menu_unit_type, "Exit", "");
+
+	Menu *menu_repeat = create_menu();
+	add_option(menu_repeat, "Again","");
+	add_option(menu_repeat, "Exit","");
 
 	const int buffer_size = 30;
 	char buffer[buffer_size];
 
-	if(read_user_input(buffer, buffer_size) == INPUT_OK){
-		if(strcmp(buffer, "exit")==0){
-				printf("Unit converter finising...\n");
-		}
-		else{
-			Unit_t *unit = get_unit_by_id(length_units,3,buffer);
-			if(unit != NULL){
-				printf("Selected unit:%s\nConversion to m: %2.2f\n",unit->id, unit->as_input(1250));
-			} else{
-				printf("Error, unit %s not found\n",buffer);
+	size_t *selected_type_count = NULL;
+	Unit_t *selected_type = NULL;
+	Menu *selected_menu = NULL;
+
+	Unit_t *selected_units[2];
+	int idx_unit = 0;
+
+	double result = 0;
+	double input = 0;
+
+	while(1){
+		switch (state){
+		case STATE_INITIAL:
+			show_message("Welcome to Unit converter");
+			state = STATE_SELECT_TYPE;
+			break;
+		case STATE_SELECT_TYPE:
+			idx_unit = 0;
+			selected_units[0] = NULL;
+			selected_units[1] = NULL;
+			show_message("Select one type of unit");
+			show_menu(menu_unit_type);
+			if (read_user_input(buffer, buffer_size) == INPUT_OK)
+			{
+				if (strcmp(buffer, "exit") == 0)
+				{
+					state = STATE_FINAL;
+				}
+				else if (strcmp(buffer, "length") == 0)
+				{
+					selected_type_count = &length_units_count;
+					selected_type = length_units;
+					selected_menu = menu_length_units;
+					state = STATE_SELECT_UNITS;
+				}
+				else if (strcmp(buffer, "mass") == 0)
+				{	
+					selected_type_count = &mass_units_count;
+					selected_type = mass_units;
+					selected_menu = menu_mass_units;
+					state = STATE_SELECT_UNITS;
+				}
+				else if (strcmp(buffer, "temp") == 0)
+				{
+					selected_type_count = &temp_units_count;
+					selected_type = temp_units;
+					selected_menu = menu_temp_units;
+					state = STATE_SELECT_UNITS;
+				}
+				else
+				{
+					show_message("Wrong input. Please try again");
+				}
 			}
-		}
+
+			break;
+		case STATE_SELECT_UNITS:
+			if(idx_unit < 2){
+				show_menu(selected_menu);
+				if(read_user_input(buffer, buffer_size)== INPUT_OK){
+					if(strcmp(buffer, "exit") == 0){
+						state = STATE_FINAL;
+					} else {
+						selected_units[idx_unit] = get_unit_by_id(selected_type,(int)*selected_type_count, buffer);
+						if(selected_units[idx_unit] != NULL){
+							idx_unit++;
+						} else{
+							show_message("Wrong input. Please try again");
+						}
+					}
+				}
+			} else{
+				state = STATE_INSERT_VALUE;
+			}
+			break;
+		case STATE_INSERT_VALUE:
+			show_message("Inserting value");
+			if(read_user_input(buffer, buffer_size) == INPUT_OK){
+				input = atof(buffer);
+				printf("Selected value: %2.2f\n",input);
+			}
+			state =STATE_CALCULATE_CONVERSION;
+			break;
+		case STATE_CALCULATE_CONVERSION:
+			result = conversion(selected_units[0]->as_input, selected_units[1]->as_output, input);
+			show_result(selected_units[0]->id, input, selected_units[1]->id, result);
+			state = STATE_AGAIN;
+			break;
+		case STATE_AGAIN:
+			show_message("Try again?");
+			show_menu(menu_repeat);
+			if(read_user_input(buffer, buffer_size) == INPUT_OK){
+				if(strcmp(buffer, "exit") == 0){
+					state = STATE_FINAL;
+				} else if(strcmp(buffer, "again") == 0){
+					state = STATE_SELECT_TYPE;
+				}
+			}
+			break;
+		case STATE_FINAL:
+			destroy_menu(menu_length_units);
+			destroy_menu(menu_mass_units);
+			destroy_menu(menu_temp_units);
+			destroy_menu(menu_unit_type);
+			destroy_menu(menu_repeat);
+
+			free(length_units);
+			free(mass_units);
+			free(temp_units);
+
+			show_message("Thanks for using Unit calculator\n");
+			return 0;
+			break;
+		default:
+			break;
+	}
 	}
 
-	printf("...%s...\n", buffer);
 
-	destroy_menu(menu_length_units);
-	free(length_units);
-
-	show_message("Thanks for using Unit calculator\n");
 	return 0;
 }

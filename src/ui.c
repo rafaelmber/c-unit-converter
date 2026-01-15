@@ -11,7 +11,7 @@ void show_error(char *error_message){
     printf("Error: %s \n", error_message);
 }
 
-void show_result(char *input_unit, double input_val, char *output_unit, double output_val){
+void show_result(const char *input_unit, double input_val, const char *output_unit, double output_val){
     printf("Result: %2.3f %s -> %2.3f %s\n",input_val, input_unit, output_val, output_unit);
 }
 
