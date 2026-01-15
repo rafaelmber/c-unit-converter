@@ -4,6 +4,8 @@
 // meters, centimeters, milimeters, kilometers
 // miles, inches, feet, yard
 
+#include "conversion.h"
+
 // Meters to meters
 double meters_to_meters(double meters);
 
@@ -50,5 +52,10 @@ double meters_to_feet(double meters);
 
 // Convert meters to yards
 double meters_to_yards(double meters);
+
+// Get conversion functions
+Unit_t *get_length_conversions(size_t *count);
+
+
 
 #endif
