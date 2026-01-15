@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include "conversion.h"
+
 #ifndef MASS_H
 #define MASS_H
 
@@ -37,5 +40,7 @@ double kilograms_to_tonnes(double kilograms);
 
 // Convert from kilograms to ounces
 double kilograms_to_ounces(double kilograms);
+
+Unit_t *get_mass_units(size_t *count);
 
 #endif

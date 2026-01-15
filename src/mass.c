@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "conversion.h"
 #include "mass.h"
 
 #define CONV_FACTOR_KG_TO_G 1000.0
@@ -64,4 +67,17 @@ double kilograms_to_tonnes(double kilograms){
 // Convert from kilograms to ounces
 double kilograms_to_ounces(double kilograms){
     return kilograms * CONV_FACTOR_KG_TO_OZ;
+}
+
+Unit_t *get_mass_units(size_t *count){
+    *count = 6;
+    Unit_t *mass_units = (Unit_t *)malloc(*count * sizeof(Unit_t));
+    if(mass_units == NULL) return NULL;
+    mass_units[0] = (Unit_t){.id="mg",.name="Miligrams",.as_input=miligrams_to_kilograms,.as_output=kilograms_to_miligrams};
+    mass_units[1] = (Unit_t){.id="g",.name="Grams",.as_input=grams_to_kilograms,.as_output=kilograms_to_grams};
+    mass_units[2] = (Unit_t){.id="kg",.name="Kilograms",.as_input=kilograms_to_kilograms,.as_output=kilograms_to_kilograms};
+    mass_units[3] = (Unit_t){.id="t",.name="Tonnes",.as_input=tonnes_to_kilograms,.as_output=kilograms_to_tonnes};
+    mass_units[4] = (Unit_t){.id="oz",.name="Ounces",.as_input=ounces_to_kilograms,.as_output=kilograms_to_ounces};
+    mass_units[5] = (Unit_t){.id="lb",.name="Pounds",.as_input=pounds_to_kilograms,.as_output=kilograms_to_pounds};
+    return mass_units;
 }
