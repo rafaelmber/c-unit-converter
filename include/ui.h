@@ -19,4 +19,6 @@ void show_error(char *error_message);
 // Read user input
 int read_user_input(char *buffer, const int buffer_size);
 
+void show_result(char *input_unit, double input_val, char *output_unit, double output_val);
+
 #endif

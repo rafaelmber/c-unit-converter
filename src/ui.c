@@ -11,6 +11,10 @@ void show_error(char *error_message){
     printf("Error: %s \n", error_message);
 }
 
+void show_result(char *input_unit, double input_val, char *output_unit, double output_val){
+    printf("Result: %2.3f %s -> %2.3f %s\n",input_val, input_unit, output_val, output_unit);
+}
+
 int read_user_input(char *buffer,const int buffer_size){
     if(fgets(buffer, buffer_size, stdin)== NULL){
         if(feof(stdin)){

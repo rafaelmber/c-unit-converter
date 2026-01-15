@@ -8,7 +8,7 @@
 #define OPTIONS_COUNT 10
 
 struct Option {
-    char id[10];
+    char id[20];
     char name[50];
 };
 
@@ -47,9 +47,9 @@ void add_option(Menu *m,const char *id, const char *name){
 void show_menu(Menu *m){
     for(int i = 0; i < m->count; i++){
         if(strlen(m->options[i].name) > 0){
-            printf("%s (%s).\n", m->options[i].name, m->options[i].id);
+            printf("- %s (%s).\n", m->options[i].name, m->options[i].id);
         } else{
-            printf("%s\n", m->options[i].id);
+            printf("- %s\n", m->options[i].id);
         }
     }
 }
