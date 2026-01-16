@@ -1,4 +1,3 @@
-#include <stddef.h>
 #include "conversion.h"
 
 #ifndef MASS_H

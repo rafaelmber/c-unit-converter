@@ -2,7 +2,8 @@
 
 #include "temp.h"
 
-#define CONV_FACTOR_C_TO_KELVIN 273.15
+
+static const double C_TO_K = 273.15;
 
 double kelvin_to_kelvin(double kelvin){
     return kelvin;
@@ -12,24 +13,24 @@ double kelvin_to_kelvin(double kelvin){
 
 // Convert from Celsius to Kelvin
 double celsius_to_kelvin(double celsius){
-    return celsius + CONV_FACTOR_C_TO_KELVIN;
+    return celsius + C_TO_K;
 }
 
 // Convert from fahrenheit to Kelvin
 double fahrenheit_to_kelvin(double fahrenheit){
-    return (fahrenheit - 32) * (5.0/9) + CONV_FACTOR_C_TO_KELVIN;
+    return (fahrenheit - 32) * (5.0/9) + C_TO_K;
 }
 
 // From Kelvin (SI) to unit
 
 // Convert from Kelvin to Celsius
 double kelvin_to_celsius(double kelvin){
-    return kelvin - CONV_FACTOR_C_TO_KELVIN;
+    return kelvin - C_TO_K;
 }
 
 // Convert from Kelvin to Fahrenheit
 double kelvin_to_fahrenheit(double kelvin){
-    return (kelvin - CONV_FACTOR_C_TO_KELVIN) * (9.0/5) + 32;
+    return (kelvin - C_TO_K) * (9.0/5) + 32;
 }
 
 Unit_t *get_temp_conversions(size_t *count){

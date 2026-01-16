@@ -37,14 +37,17 @@ int main()
 	// Length
 	size_t length_units_count = 0;
 	Unit_t *length_units = get_length_conversions(&length_units_count);
+	if(length_units == NULL) exit(1);
 
 	// Mass
 	size_t mass_units_count = 0;
 	Unit_t *mass_units = get_mass_units(&mass_units_count);
+	if(mass_units == NULL) exit(1);
 
 	// Temperature
 	size_t temp_units_count = 0;
 	Unit_t *temp_units = get_temp_conversions(&temp_units_count);
+	if(temp_units == NULL) exit(1);
 
 	// Fill Unit menu
 	// Length menu
