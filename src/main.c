@@ -177,7 +177,7 @@ int main()
 			show_message(text_result);
 
 			if(f != NULL){
-				fprintf(f,text_result);
+				fprintf(f,"%s",text_result);
 			}
 
 			state = STATE_AGAIN;

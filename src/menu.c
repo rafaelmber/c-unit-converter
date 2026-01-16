@@ -38,13 +38,17 @@ void destroy_menu(Menu *m){
 }
 
 void set_title(Menu *m, char *title){
-    strcpy(m->title,title);
+    strncpy(m->title, title, sizeof(m->title) - 1);
+    m->title[sizeof(m->title) - 1] = '\0';
 }
 
 void add_option(Menu *m,const char *id, const char *name){
     if(m->count < OPTIONS_COUNT){
-        strcpy(m->options[m->count].name,name);
-        strcpy(m->options[m->count].id,id);
+        strncpy(m->options[m->count].name,name, sizeof(m->options[m->count].name) - 1);
+        m->options[m->count].name[sizeof(m->options[m->count].name) - 1] = '\0';
+
+        strncpy(m->options[m->count].id, id, sizeof(m->options[m->count].id) - 1);
+        m->options[m->count].id[sizeof(m->options[m->count].id) - 1] = '\0';
         m->count++;
     }
 }
