@@ -49,17 +49,21 @@ int main()
 	// Fill Unit menu
 	// Length menu
 	Menu *menu_length_units = create_menu();
+	if(menu_length_units == NULL) exit(1);
 	fill_units_menu(length_units_count, length_units, menu_length_units);
 
 	// Mass menu
 	Menu *menu_mass_units = create_menu();
+	if(menu_mass_units == NULL) exit(1);
 	fill_units_menu(mass_units_count, mass_units, menu_mass_units);
 
 	// Temperature menu
 	Menu *menu_temp_units = create_menu();
+	if(menu_temp_units == NULL) exit(1);
 	fill_units_menu(temp_units_count, temp_units, menu_temp_units);
 
 	Menu *menu_unit_type = create_menu();
+	if(menu_unit_type == NULL) exit(1);
 	set_title(menu_unit_type,"Select one unit type");
 	add_option(menu_unit_type, "Length", "");
 	add_option(menu_unit_type, "Mass", "");
@@ -67,6 +71,7 @@ int main()
 	add_option(menu_unit_type, "Exit", "");
 
 	Menu *menu_repeat = create_menu();
+	if(menu_repeat == NULL) exit(1);
 	set_title(menu_repeat, "Do you want to make another conversion ?");
 	add_option(menu_repeat, "Again","");
 	add_option(menu_repeat, "Exit","");
