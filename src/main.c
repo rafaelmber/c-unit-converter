@@ -84,6 +84,8 @@ int main()
 	double result = 0;
 	double input = 0;
 
+	FILE *f = fopen("conversions.log","a");
+
 	while(1){
 		switch (state){
 		case STATE_INITIAL:
@@ -165,7 +167,14 @@ int main()
 			break;
 		case STATE_CALCULATE_CONVERSION:
 			result = conversion(selected_units[0]->as_input, selected_units[1]->as_output, input);
-			show_result(selected_units[0]->id, input, selected_units[1]->id, result);
+			char text_result[50];
+			generate_result(text_result,selected_units[0]->id, input, selected_units[1]->id, result);
+			show_message(text_result);
+
+			if(f != NULL){
+				fprintf(f,text_result);
+			}
+
 			state = STATE_AGAIN;
 			break;
 		case STATE_AGAIN:
@@ -189,6 +198,11 @@ int main()
 			free(length_units);
 			free(mass_units);
 			free(temp_units);
+
+			fclose(f);
+			if(f!= NULL){
+				f = NULL;
+			}
 
 			show_message("Thanks for using Unit calculator\n");
 			return 0;
