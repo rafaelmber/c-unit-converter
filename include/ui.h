@@ -6,7 +6,8 @@ typedef enum {
     INPUT_END_OF_FILE = -1,
     INPUT_READING_ERROR = -2,
     INPUT_TOO_LONG = -3,
-    INPUT_NO_INPUT = -4
+    INPUT_NO_INPUT = -4,
+    INPUT_INVALID = -5
 
 } InputError;
 
@@ -19,8 +20,9 @@ void show_message(char *message);
 void show_error(char *error_message);
 
 // Read user input
-int read_user_input(char *buffer, const int buffer_size);
+InputError read_user_input(char *buffer, const int buffer_size);
 
 void generate_result(char *buffer,const char *input_unit, double input_val, const char *output_unit, double output_val);
 
+InputError parse_float(double *result, char *str);
 #endif

@@ -88,6 +88,7 @@ int main()
 
 	double result = 0;
 	double input = 0;
+	int valid_input = 0;
 
 	FILE *f = fopen("conversions.log","a");
 
@@ -102,6 +103,7 @@ int main()
 			idx_unit = 0;
 			selected_units[0] = NULL;
 			selected_units[1] = NULL;
+			valid_input = 0;
 			show_menu(menu_unit_type);
 			if (read_user_input(buffer, buffer_size) == INPUT_OK)
 			{
@@ -163,12 +165,18 @@ int main()
 			}
 			break;
 		case STATE_INSERT_VALUE:
+			valid_input = 0;
 			printf("Insert a value:");
 			if(read_user_input(buffer, buffer_size) == INPUT_OK){
-				input = atof(buffer);
-				printf("Selected value: %2.2f\n",input);
+				if(parse_float(&input, buffer) == INPUT_OK){
+					valid_input = 1;
+				}
 			}
-			state =STATE_CALCULATE_CONVERSION;
+			if(valid_input == 0){
+				show_message("Invalid input. Please try again");
+			} else{
+				state =STATE_CALCULATE_CONVERSION;
+			}
 			break;
 		case STATE_CALCULATE_CONVERSION:
 			result = conversion(selected_units[0]->as_input, selected_units[1]->as_output, input);
